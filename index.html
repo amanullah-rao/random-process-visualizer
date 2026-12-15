@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random processes, drawn live</title>
+  <meta name="description" content="Interactive visualizer for random walks, AR(1) processes, Markov chains and Poisson processes. Move a slider and compare simulated samples with the theory.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231C2B4A'/%3E%3Cpolyline points='4,20 8,16 12,18 16,10 20,14 24,8 28,12' fill='none' stroke='%23F6F8F7' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to the plots</a>
+
+  <header class="masthead">
+    <h1>Random processes, drawn live</h1>
+    <p class="lede">Pick a process, move a slider, and compare the simulated samples with what the theory predicts.</p>
+  </header>
+
+  <div class="layout">
+    <nav class="process-list" aria-label="Processes" id="process-list"></nav>
+
+    <main id="workspace" tabindex="-1">
+      <section class="sheet" aria-labelledby="process-title">
+        <div class="sheet-head">
+          <h2 id="process-title"></h2>
+          <p id="process-blurb"></p>
+        </div>
+
+        <figure class="figure figure-main">
+          <div class="canvas-wrap main"><canvas id="plot-main" role="img" aria-labelledby="process-title"></canvas></div>
+          <figcaption><ul class="legend" id="legend"></ul></figcaption>
+        </figure>
+
+        <form class="controls" id="controls" aria-label="Parameters">
+          <div class="control-grid" id="control-grid"></div>
+          <div class="sample-row">
+            <button type="button" id="resample">Draw new sample</button>
+            <p class="seed">Seed <span id="seed"></span>. The page address keeps this exact figure.</p>
+          </div>
+        </form>
+      </section>
+
+      <section class="secondary" aria-label="Supporting plots">
+        <figure class="figure">
+          <figcaption id="caption-a"></figcaption>
+          <div class="canvas-wrap"><canvas id="plot-a" role="img" aria-labelledby="caption-a"></canvas></div>
+        </figure>
+        <figure class="figure">
+          <figcaption id="caption-b"></figcaption>
+          <div class="canvas-wrap"><canvas id="plot-b" role="img" aria-labelledby="caption-b"></canvas></div>
+        </figure>
+      </section>
+
+      <section class="notes" aria-labelledby="notes-title">
+        <h3 id="notes-title">What the theory says</h3>
+        <div id="notes"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="colophon">
+    <p>Plain JavaScript and the canvas API, with no build step. Every simulation runs in your browser from a seeded generator.</p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
